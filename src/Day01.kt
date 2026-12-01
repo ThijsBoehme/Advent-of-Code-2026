@@ -1,21 +1,28 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
-    }
+    fun countAndSort(input: List<Int>): List<Int> =
+        input.groupingBy { it }
+            .eachCount()
+            .asSequence()
+            .sortedByDescending { it.value } // Sort by most common first
+            .map { it.key }
+            .toList()
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
+    fun part1(input: List<Int>) =
+        countAndSort(input)
+            .take(3)
+            .reduce { a, b -> a * b }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    fun part2(input: List<Int>) =
+        countAndSort(input)
+            .reversed() // Reverse sort to least common first
+            .take(3)
+            .reduce { a, b -> a * b }
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
+    val testInput = readInput("Day01_test").map { it.toInt() }
+    check(part1(testInput) == 186276)
+    check(part2(testInput) == 193050)
 
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
+    val input = readInput("Day01").map { it.toInt() }
     part1(input).println()
     part2(input).println()
 }
